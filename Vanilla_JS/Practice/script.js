@@ -26,10 +26,14 @@ const users = JSON.parse(jsonString);
 
 // 1. Group all users by their ID
 const groupedById = users.reduce((acc, user) => {
+  //   console.log(acc);
+  console.log(user);
   acc[user.id] = acc[user.id] || [];
   acc[user.id].push(user);
   return acc;
 }, {});
+
+console.log(users[0].id);
 
 console.log(groupedById);
 
