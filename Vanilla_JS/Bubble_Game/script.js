@@ -14,11 +14,21 @@ let msg = document.querySelector(".message");
 
 let sBtn = document.querySelector(".sBtn");
 
+let topScore = Number(localStorage.getItem("topScore")) || 0;
+
 let currentScore = 0;
 
 let currentHit = 0;
 
 let gameTime = 60;
+
+function setScore() {
+  if (currentScore > topScore) {
+    localStorage.setItem("topScore", JSON.stringify(currentScore));
+  }
+}
+
+setScore();
 
 function createBubbles() {
   bubbleContainer.innerHTML = "";
@@ -65,6 +75,9 @@ function startTimer() {
       timer.textContent = gameTime;
     } else {
       clearInterval(interval);
+      if (currentScore > topScore) {
+        localStorage.setItem("topScore", JSON.stringify(currentScore));
+      }
       bubbleContainer.innerHTML = `
         <h2>Game Over!</h2>
         <h3>Your Score: ${currentScore}</h3>
@@ -87,6 +100,8 @@ bubbleContainer.addEventListener("click", function (event) {
       increaseScore();
       generateHit();
       createBubbles();
+
+      msg.style.display = "none";
     } else {
       msg.style.display = "block";
       setInterval(function () {
@@ -97,6 +112,7 @@ bubbleContainer.addEventListener("click", function (event) {
 });
 
 function startGame() {
+  setScore();
   gameTime = 60;
   currentScore = 0;
   timer.textContent = gameTime;
@@ -105,7 +121,6 @@ function startGame() {
   generateHit();
   startTimer();
 }
-// startGame();
 
 sBtn.addEventListener("click", function () {
   startGame();
